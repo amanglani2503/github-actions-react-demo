@@ -1,50 +1,45 @@
-import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import Counter from "./Counter";
 
-describe("Counter Component", () => {
-    it("should display initial count as zero", () => {
-        render(<Counter />);
+import { describe, it, expect } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import Counter from './Counter';
 
-        expect(screen.getByText("Counter: 0")).toBeInTheDocument();
-    });
+describe('Counter Component', () => {
+  it('should display initial count as zero', () => {
+    render(<Counter />);
 
-    it("should increment count when Increment is clicked", async () => {
-        const user = userEvent.setup();
+    expect(screen.getByText('Counter: 0')).toBeInTheDocument();
+  });
 
-        render(<Counter />);
+  it('should increment count when Increment is clicked', async () => {
+    const user = userEvent.setup();
 
-        await user.click(screen.getByRole("button", { name: "Increment" }));
+    render(<Counter />);
 
-        expect(screen.getByText("Counter: 1")).toBeInTheDocument();
-    });
+    await user.click(screen.getByRole('button', { name: 'Increment' }));
 
-    it("should decrement count when Decrement is clicked", async () => {
-        const user = userEvent.setup();
+    expect(screen.getByText('Counter: 1')).toBeInTheDocument();
+  });
 
-        render(<Counter />);
+  it('should decrement count when Decrement is clicked', async () => {
+    const user = userEvent.setup();
 
-        await user.click(screen.getByRole("button", { name: "Decrement" }));
+    render(<Counter />);
 
-        expect(screen.getByText("Counter: -1")).toBeInTheDocument();
-    });
+    await user.click(screen.getByRole('button', { name: 'Decrement' }));
 
-    it("should reset count to zero", async () => {
-        const user = userEvent.setup();
+    expect(screen.getByText('Counter: -1')).toBeInTheDocument();
+  });
 
-        render(<Counter />);
+  it('should reset count to zero', async () => {
+    const user = userEvent.setup();
 
-        await user.click(screen.getByRole("button", { name: "Increment" }));
-        await user.click(screen.getByRole("button", { name: "Increment" }));
-        await user.click(screen.getByRole("button", { name: "Reset" }));
+    render(<Counter />);
 
-        expect(screen.getByText("Counter: 0")).toBeInTheDocument();
-    });
+    await user.click(screen.getByRole('button', { name: 'Increment' }));
+    await user.click(screen.getByRole('button', { name: 'Increment' }));
+    await user.click(screen.getByRole('button', { name: 'Reset' }));
 
-    it("should display count as 100 initially", () => {
-        render(<Counter />);
-
-        expect(screen.getByText("Counter: 100")).toBeInTheDocument();
-    });
+    expect(screen.getByText('Counter: 0')).toBeInTheDocument();
+  });
 });
